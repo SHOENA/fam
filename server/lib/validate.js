@@ -5,6 +5,7 @@ import { PREFS } from '../../shared/prefs.js';
 const PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 export const MAX_BODY = 900000;
 export const MAX_PHOTO = 280000;
+export const MAX_HERO = 700000;   // ホームの写真だけ大きめ（画質のため）
 export const MAX_TEXT = 2000;
 
 export const validatePut = (scope, id, data) => {
@@ -18,7 +19,7 @@ export const validatePut = (scope, id, data) => {
     const v = data[k];
     if (typeof v !== 'string') return 'bad value';
     if (PHOTO_FIELDS.includes(k)) {
-      if (v !== '' && (v.length > MAX_PHOTO || !PHOTO_RE.test(v))) return 'bad photo';
+      if (v !== '' && (v.length > (k === 'heroPhoto' ? MAX_HERO : MAX_PHOTO) || !PHOTO_RE.test(v))) return 'bad photo';
     } else if (scope === 'site' && NUM_FIELDS[k]) {
       const [lo, hi] = NUM_FIELDS[k];
       if (v !== '' && (!/^\d{1,3}(\.\d)?$/.test(v) || +v < lo || +v > hi)) return 'bad value';
