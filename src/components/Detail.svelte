@@ -4,6 +4,8 @@
   import { okPhoto } from '../lib/photo.js';
   import Input from './Input.svelte';
   import PhotoButton from './PhotoButton.svelte';
+  import Photo from './Photo.svelte';
+  import PhotoAdjust from './PhotoAdjust.svelte';
 
   const n = $derived(app.sel ? NODE_BY[app.sel] : null);
   const FIELDS = [
@@ -19,7 +21,7 @@
   {@const defName = n.self ? (n.side === 'g' ? '［新郎　氏名］' : '［新婦　氏名］') : '［お名前］'}
   <div class="detail">
     <div class="head">
-      <div class="pic">{#if okPhoto(ph)}<img src={ph} alt="" />{:else}写真{/if}</div>
+      <div class="pic">{#if okPhoto(ph)}<Photo src={ph} zoom={val('people', n.k, 'pz')} x={val('people', n.k, 'px')} y={val('people', n.k, 'py')} />{:else}写真{/if}</div>
       <div class="who">
         <p class="rl">{n.long}</p>
         {#if app.edit}
@@ -31,6 +33,7 @@
       <button type="button" class="x" aria-label="閉じる" onclick={() => (app.sel = null)}>×</button>
     </div>
     <PhotoButton scope="people" id={n.k} kind="person" />
+    {#if app.edit && okPhoto(ph)}<PhotoAdjust id={n.k} />{/if}
     <div class="grid2" class:edit={app.edit}>
       {#each FIELDS as [f, label, ph2, kind]}
         <div>

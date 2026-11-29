@@ -108,6 +108,14 @@ h3.display{margin:44px 24px 12px;font-family:var(--display);font-weight:900;font
 .av.long{font-size:14px}
 .av.self{background:var(--ink);color:#fff}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
+.pf{position:relative;display:block;flex:0 0 100%;width:100%;height:100%;overflow:hidden}
+.pf img{position:absolute;max-width:none;display:block}
+
+.padj{margin:12px 0 4px}
+.pbox{width:220px;height:220px;max-width:100%;margin:0 auto;background:var(--mist);border:1px solid var(--ink);overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pbox:active{cursor:grabbing}
+.hint2{margin:6px 0 8px;text-align:center;font-size:12px;color:var(--muted)}
+.padj .adjBtns{justify-content:center}
 .node[aria-pressed="true"] .av{background:var(--ink);color:#fff}
 .node .rel{font-size:12px;font-weight:700;line-height:1.3;text-align:center}
 .node .nm{font-size:12px;line-height:1.3;color:var(--muted);text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

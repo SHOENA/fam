@@ -2,6 +2,7 @@
   import { TREE, COL, ROW, MX, TOP, R, LAB, BW } from '../../shared/family.js';
   import { app, val } from '../lib/store.svelte.js';
   import { okPhoto } from '../lib/photo.js';
+  import Photo from './Photo.svelte';
 
   const T = $derived(TREE[app.side]);
 
@@ -51,7 +52,7 @@
         style:left="{n.left}px" style:top="{n.top}px" style:width="{BW}px"
         onclick={() => (app.sel = app.sel === n.k ? null : n.k)}>
         <span class="av" class:self={n.self} class:long={n.mark.length > 1}>
-          {#if okPhoto(ph)}<img src={ph} alt="" />{:else}{n.mark}{/if}
+          {#if okPhoto(ph)}<Photo src={ph} zoom={val('people', n.k, 'pz')} x={val('people', n.k, 'px')} y={val('people', n.k, 'py')} />{:else}{n.mark}{/if}
         </span>
         <span class="rel">{n.rel}</span>
         <span class="nm">{nameOf(n)}</span>

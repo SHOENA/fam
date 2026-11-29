@@ -1,5 +1,5 @@
 // 写真を縮小して JPEG の文字列にする（保存サイズを小さく保つ）
-export const SIZES = { person: [320, 320], story: [640, 400], hero: [1800, 1800] };  // ホームは切り取らず、長い辺をこの大きさに収める
+export const SIZES = { person: [800, 800], story: [640, 400], hero: [1800, 1800] };  // ホームは切り取らず、長い辺をこの大きさに収める
 export const okPhoto = (s) =>
   typeof s === 'string' && s.length < 720000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
 
@@ -15,7 +15,7 @@ export const shrink = (file, kind) =>
         const c = document.createElement('canvas');
         const g = c.getContext('2d');
         let w = bw, h = bh;
-        if (kind === 'hero') {
+        if (kind === 'hero' || kind === 'person') {
           // 元の縦横比のまま縮小（拡大はしない）
           const k = Math.min(1, bw / img.width, bh / img.height);
           w = Math.round(img.width * k); h = Math.round(img.height * k);

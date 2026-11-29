@@ -20,7 +20,7 @@ export const validatePut = (scope, id, data) => {
     if (typeof v !== 'string') return 'bad value';
     if (PHOTO_FIELDS.includes(k)) {
       if (v !== '' && (v.length > (k === 'heroPhoto' ? MAX_HERO : MAX_PHOTO) || !PHOTO_RE.test(v))) return 'bad photo';
-    } else if (scope === 'site' && NUM_FIELDS[k]) {
+    } else if (NUM_FIELDS[k] && (scope === 'site' || scope === 'people')) {
       const [lo, hi] = NUM_FIELDS[k];
       if (v !== '' && (!/^\d{1,3}(\.\d)?$/.test(v) || +v < lo || +v > hi)) return 'bad value';
     } else if (v.length > MAX_TEXT) {

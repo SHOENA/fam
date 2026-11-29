@@ -66,9 +66,9 @@ export const IDS = {
 export const FIELDS = {
   site: ['groom', 'bride', 'date', 'place', 'message', 'heroPhoto', 'heroZoom', 'heroX', 'heroY',
     ...QA.flatMap((_, i) => [`qa${i}g`, `qa${i}b`])],
-  people: ['name', 'live', 'job', 'likes', 'msg', 'photo'],
+  people: ['name', 'live', 'job', 'likes', 'msg', 'photo', 'pz', 'px', 'py'],
   story: ['title', 'note', 'when', 'photo']
 };
 export const PHOTO_FIELDS = ['photo', 'heroPhoto'];
 // 数値の項目（文字列で保存。小数は1桁まで）と、許す範囲。空は「初期値に戻す」の意味
-export const NUM_FIELDS = { heroZoom: [30, 300], heroX: [0, 100], heroY: [0, 100] };
+export const NUM_FIELDS = { heroZoom: [30, 300], heroX: [0, 100], heroY: [0, 100], pz: [100, 300], px: [0, 100], py: [0, 100] };
