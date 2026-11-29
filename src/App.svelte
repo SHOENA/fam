@@ -6,6 +6,7 @@
   import About from './components/About.svelte';
   import Story from './components/Story.svelte';
   import Family from './components/Family.svelte';
+  import Lightbox from './components/Lightbox.svelte';
 
   const TABS = [['home', 'HOME', 'ホーム'], ['about', 'ABOUT US', '自己紹介'], ['story', 'STORY', 'ストーリー'], ['family', 'FAMILY', '家族']];
 
@@ -64,6 +65,8 @@
     {/snippet}
 
     {#if app.tab === 'about'}<About />{:else if app.tab === 'story'}<Story />{:else if app.tab === 'family'}<Family />{:else}<Home {tabs} />{/if}
+
+    <Lightbox />
 
     {#if app.tab !== 'home'}
       <nav class="mini" aria-label="メニュー">

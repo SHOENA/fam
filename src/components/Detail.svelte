@@ -21,7 +21,9 @@
   {@const defName = n.self ? (n.side === 'g' ? '［新郎　氏名］' : '［新婦　氏名］') : '［お名前］'}
   <div class="detail">
     <div class="head">
-      <div class="pic">{#if okPhoto(ph)}<Photo src={ph} zoom={val('people', n.k, 'pz')} x={val('people', n.k, 'px')} y={val('people', n.k, 'py')} />{:else}写真{/if}</div>
+      {#if okPhoto(ph)}
+        <button type="button" class="pic" aria-label="写真を拡大して見る" onclick={() => (app.big = ph)}><Photo src={ph} zoom={val('people', n.k, 'pz')} x={val('people', n.k, 'px')} y={val('people', n.k, 'py')} /></button>
+      {:else}<div class="pic">写真</div>{/if}
       <div class="who">
         <p class="rl">{n.long}</p>
         {#if app.edit}

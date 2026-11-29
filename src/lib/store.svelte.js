@@ -1,6 +1,6 @@
 // 画面の状態と、サーバーとのやりとり
 export const app = $state({
-  ready: false, role: null, edit: false, tab: 'home', side: 'g', sel: null,
+  ready: false, role: null, edit: false, tab: 'home', side: 'g', sel: null, big: null,
   site: {}, people: {}, story: {}, message: ''
 });
 

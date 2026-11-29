@@ -29,7 +29,7 @@
             <p>{t(s, 'note')}</p>
           {/if}
           {#if okPhoto(ph)}
-            <div class="ph"><img src={ph} alt="" /></div>
+            <button type="button" class="ph" aria-label="写真を拡大して見る" onclick={() => (app.big = ph)}><img src={ph} alt="" /></button>
           {:else if app.edit || s.id !== 's4'}
             <div class="ph">写真</div>
           {/if}
