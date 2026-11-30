@@ -1,6 +1,6 @@
 // 合言葉ログインと署名つきセッション（Cloudflare Workers の Web Crypto で完結）
 const enc = new TextEncoder();
-export const SESSION_DAYS = 30;
+export const SESSION_DAYS = 7;
 export const WINDOW_SEC = 15 * 60;   // 失敗を数える期間
 export const MAX_FAILS_PER_IP = 5;   // 同じ接続元で許す失敗回数
 export const MAX_FAILS_ALL = 60;     // 全体で許す失敗回数（分散した総当たり対策）
