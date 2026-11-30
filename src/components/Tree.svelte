@@ -15,7 +15,7 @@
     let d = '', rings = '';
     for (const u of T.units) {
       const ps = u.p.map((k) => by[k]), ks = u.k.map((k) => by[k]);
-      const cy = Y(ps[0]), br = cy + 100;
+      const cy = Y(ps[0]), br = cy + 120;
       let sx, sy;
       if (u.couple) {
         const x1 = X(ps[0]), x2 = X(ps[1]);
@@ -57,6 +57,7 @@
         <span class="rel">{n.rel}{#if val('people', n.k, 'late') === '1'}<i class="lt">故</i>{/if}</span>
         <span class="nm">{nameOf(n)}</span>
         {#if val('people', n.k, 'birth')}<span class="org">{val('people', n.k, 'birth')}出身</span>{/if}
+        {#if val('people', n.k, 'live')}<span class="org">{val('people', n.k, 'live')}在住</span>{/if}
       </button>
     {/each}
   </div>

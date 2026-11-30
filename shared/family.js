@@ -1,5 +1,5 @@
 // 家系図の構成（人物の位置・続柄）。実名などの個人情報は入れない。
-export const COL = 72, ROW = 140, MX = 40, TOP = 44, R = 26, LAB = 98, BW = COL - 2;
+export const COL = 72, ROW = 160, MX = 40, TOP = 44, R = 26, LAB = 108, BW = COL - 2;
 
 const N = (k, rel, long, mark, c, r, self = false) => ({ k, rel, long, mark, c, r, self });
 
