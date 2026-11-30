@@ -25,8 +25,10 @@ export const validatePut = (scope, id, data) => {
       if (v !== '' && (!/^\d{1,3}(\.\d)?$/.test(v) || +v < lo || +v > hi)) return 'bad value';
     } else if (v.length > MAX_TEXT) {
       return 'too long';
-    } else if (scope === 'people' && k === 'live' && v !== '' && !PREFS.includes(v)) {
+    } else if (scope === 'people' && (k === 'live' || k === 'birth') && v !== '' && !PREFS.includes(v)) {
       return 'bad prefecture';
+    } else if (scope === 'people' && k === 'late' && v !== '' && v !== '1') {
+      return 'bad value';
     }
   }
   return null;

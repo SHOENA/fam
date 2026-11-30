@@ -57,6 +57,9 @@ test('保存内容の検証', () => {
   assert.equal(validatePut('site', 'main', { heroX: '12.34' }), 'bad value');
   assert.equal(validatePut('people', 'gB', { pz: '150', px: '40.5' }), null);
   assert.equal(validatePut('people', 'gB', { pz: '50' }), 'bad value');
+  assert.equal(validatePut('people', 'gB', { birth: '北海道', late: '1' }), null);
+  assert.equal(validatePut('people', 'gB', { birth: 'どこか' }), 'bad prefecture');
+  assert.equal(validatePut('people', 'gB', { late: 'yes' }), 'bad value');
   assert.equal(validatePut('site', 'main', { heroZoom: '10' }), 'bad value');
   assert.equal(validatePut('site', 'main', { heroX: '101' }), 'bad value');
   assert.equal(validatePut('site', 'main', { heroY: 'abc' }), 'bad value');

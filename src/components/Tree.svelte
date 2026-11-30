@@ -48,14 +48,15 @@
     </svg>
     {#each geo.nodes as n (n.k)}
       {@const ph = val('people', n.k, 'photo')}
-      <button type="button" class="node" aria-pressed={app.sel === n.k}
+      <button type="button" class="node" class:late={val('people', n.k, 'late') === '1'} aria-pressed={app.sel === n.k}
         style:left="{n.left}px" style:top="{n.top}px" style:width="{BW}px"
         onclick={() => (app.sel = app.sel === n.k ? null : n.k)}>
         <span class="av" class:self={n.self} class:long={n.mark.length > 1}>
           {#if okPhoto(ph)}<Photo src={ph} zoom={val('people', n.k, 'pz')} x={val('people', n.k, 'px')} y={val('people', n.k, 'py')} />{:else}{n.mark}{/if}
         </span>
-        <span class="rel">{n.rel}</span>
+        <span class="rel">{n.rel}{#if val('people', n.k, 'late') === '1'}<i class="lt">故</i>{/if}</span>
         <span class="nm">{nameOf(n)}</span>
+        {#if val('people', n.k, 'birth')}<span class="org">{val('people', n.k, 'birth')}出身</span>{/if}
       </button>
     {/each}
   </div>
