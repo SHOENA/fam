@@ -67,10 +67,30 @@ export const IDS = {
 export const FIELDS = {
   site: ['groom', 'bride', 'date', 'place', 'message', 'heroPhoto', 'heroZoom', 'heroX', 'heroY',
     ...QA.flatMap((_, i) => [`qa${i}g`, `qa${i}b`]),
-    // 自己紹介の年表：新郎 h0w/h0t〜h5w/h5t、新婦 j0w/j0t〜j5w/j5t（w=時期、t=できごと）
+    // 自己紹介の年表：新郎 hl、新婦 jl（行の一覧を JSON 文字列で持つ。追加・並べ替え・ひとこと対応）
+    'hl', 'jl',
+    // 旧形式（6行固定）：新郎 h0w/h0t〜h5w/h5t、新婦 j0w/j0t〜j5w/j5t。hl・jl が無いときだけ読む
     ...['h', 'j'].flatMap((p) => [0, 1, 2, 3, 4, 5].flatMap((i) => [`${p}${i}w`, `${p}${i}t`]))],
   people: ['name', 'live', 'job', 'likes', 'msg', 'photo', 'pz', 'px', 'py', 'birth', 'late'],
   story: ['title', 'note', 'when', 'photo']
+};
+// 年表の行：{ w: 時期, t: できごと, c: ひとこと }。最大30行
+export const HIST_FIELDS = ['hl', 'jl'];
+export const HIST_MAX = 30;
+export const HIST_LIM = { w: 30, t: 500, c: 100 };
+// 文字列を行の配列にする。形式が正しくなければ null（サーバーの検証にも使う）
+export const parseHist = (s) => {
+  if (typeof s !== 'string' || s.length > 20000) return null;
+  let a;
+  try { a = JSON.parse(s); } catch (e) { return null; }
+  if (!Array.isArray(a) || a.length > HIST_MAX) return null;
+  for (const r of a) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+    for (const k of Object.keys(r)) {
+      if (!Object.hasOwn(HIST_LIM, k) || typeof r[k] !== 'string' || r[k].length > HIST_LIM[k]) return null;
+    }
+  }
+  return a.map((r) => ({ w: r.w || '', t: r.t || '', c: r.c || '' }));
 };
 export const PHOTO_FIELDS = ['photo', 'heroPhoto'];
 // 数値の項目（文字列で保存。小数は1桁まで）と、許す範囲。空は「初期値に戻す」の意味

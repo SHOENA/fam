@@ -80,6 +80,25 @@ test('保存内容の検証', () => {
   assert.equal(validatePut('site', 'main', { j0t: 'a'.repeat(2001) }), 'too long');
 });
 
+test('自己紹介の年表（hl・jl）：形式と上限を確認する', () => {
+  const row = { w: '1995.04', t: '札幌で生まれる', c: 'よく泣いたらしい' };
+  const ok = (v) => validatePut('site', 'main', { hl: v });
+  assert.equal(ok(JSON.stringify([row, { w: '', t: 'x', c: '' }])), null);
+  assert.equal(ok('[]'), null);
+  assert.equal(ok(''), null);
+  assert.equal(validatePut('site', 'main', { jl: JSON.stringify([row]) }), null);
+  assert.equal(ok('not json'), 'bad value');
+  assert.equal(ok('{"w":"x"}'), 'bad value');
+  assert.equal(ok(JSON.stringify([{ w: 'x', z: 'y' }])), 'bad value');
+  assert.equal(ok(JSON.stringify([{ w: 1 }])), 'bad value');
+  assert.equal(ok(JSON.stringify([{ c: 'a'.repeat(101) }])), 'bad value');
+  assert.equal(ok(JSON.stringify([{ t: 'a'.repeat(501) }])), 'bad value');
+  assert.equal(ok(JSON.stringify(Array(31).fill(row))), 'bad value');
+  assert.equal(ok(JSON.stringify(Array(30).fill(row))), null);
+  assert.equal(ok('[{"__proto__":"x"}]'), 'bad value');
+  assert.equal(validatePut('people', 'gGPa', { hl: '[]' }), 'bad field');
+});
+
 import { etagOf, etagMatches } from './lib/etag.js';
 
 test('ETag：同じ内容は同じ印、違う内容は違う印', async () => {
