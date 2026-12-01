@@ -32,11 +32,11 @@
         {#each shown.length ? shown : [0] as i (i)}
           {@const empty = !app.edit && !shown.length}
           <li class:ghost={empty}>
-            <span class="when">{#if !app.edit}{site(`${c.p}${i}w`, '［時期］')}{/if}</span>
+            <span class="when">{#if !app.edit}{site(`${c.p}${i}w`, '20〇〇.〇〇')}{/if}</span>
             <span class="rail" aria-hidden="true"><i></i><b></b></span>
             <div class="body">
               {#if app.edit}
-                <Input scope="site" id="main" field={`${c.p}${i}w`} label={`${c.ja} ${i + 1}行目 時期`} placeholder="［時期］" />
+                <Input scope="site" id="main" field={`${c.p}${i}w`} label={`${c.ja} ${i + 1}行目 時期`} placeholder="20〇〇.〇〇" />
                 <div style="height:8px"></div>
                 <Input scope="site" id="main" field={`${c.p}${i}t`} label={`${c.ja} ${i + 1}行目 できごと`} placeholder="［できごと］" kind="area" />
               {:else}

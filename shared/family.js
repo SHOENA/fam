@@ -49,9 +49,9 @@ export const NODE_BY = {};
 for (const side of ['g', 'b']) for (const n of TREE[side].nodes) NODE_BY[n.k] = { ...n, side };
 
 export const STORY = [
-  { id: 's1', when: '20〇〇.〇', title: '出会い', note: '［出会ったきっかけ・第一印象］' },
-  { id: 's2', when: '20〇〇.〇', title: 'おつきあい開始', note: '［はじめてのデート・思い出］' },
-  { id: 's3', when: '20〇〇.〇', title: 'プロポーズ', note: '［場所・ことば］' },
+  { id: 's1', when: '20〇〇.〇〇', title: '出会い', note: '［出会ったきっかけ・第一印象］' },
+  { id: 's2', when: '20〇〇.〇〇', title: 'おつきあい開始', note: '［はじめてのデート・思い出］' },
+  { id: 's3', when: '20〇〇.〇〇', title: 'プロポーズ', note: '［場所・ことば］' },
   { id: 's4', when: 'Today', title: '今日', note: '［これからのこと・ご家族へのひとこと］' }
 ];
 
