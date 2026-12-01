@@ -87,6 +87,15 @@ h2.display{margin:0;font-family:var(--display);font-weight:900;font-size:44px;li
 .body p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 .ph{display:flex;align-items:center;justify-content:center;height:140px;margin-top:12px;border-radius:0;background:var(--mist);color:var(--muted);font-size:13px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* 自己紹介：経歴の年表（ストーリーの年表を流用） */
+.who{padding:0 24px 8px;margin-bottom:20px}
+.who .hist{margin:20px 0 14px}
+.rings{display:block;margin:4px auto 20px}
+.tl.me{padding:0}
+.tl.me .when{flex-basis:88px;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.tl.me .rail i{margin-top:12px}
+.tl.me .body p{color:var(--ink);font-size:15px;white-space:pre-wrap}
+.tl.me li.ghost{opacity:.4}
 .qa{margin:8px 24px 0;background:var(--surface);border-top:3px solid var(--ink);padding:0 4px}
 .qa>div{padding:14px 0;border-bottom:1px solid var(--line)}
 .qa>div:last-child{border-bottom:0}

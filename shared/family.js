@@ -66,7 +66,9 @@ export const IDS = {
 };
 export const FIELDS = {
   site: ['groom', 'bride', 'date', 'place', 'message', 'heroPhoto', 'heroZoom', 'heroX', 'heroY',
-    ...QA.flatMap((_, i) => [`qa${i}g`, `qa${i}b`])],
+    ...QA.flatMap((_, i) => [`qa${i}g`, `qa${i}b`]),
+    // 自己紹介の年表：新郎 h0w/h0t〜h5w/h5t、新婦 j0w/j0t〜j5w/j5t（w=時期、t=できごと）
+    ...['h', 'j'].flatMap((p) => [0, 1, 2, 3, 4, 5].flatMap((i) => [`${p}${i}w`, `${p}${i}t`]))],
   people: ['name', 'live', 'job', 'likes', 'msg', 'photo', 'pz', 'px', 'py', 'birth', 'late'],
   story: ['title', 'note', 'when', 'photo']
 };

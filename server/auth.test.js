@@ -75,6 +75,9 @@ test('保存内容の検証', () => {
   assert.equal(validatePut('people', 'gGPa', { photo: 'javascript:alert(1)' }), 'bad photo');
   assert.equal(validatePut('people', 'gGPa', { photo: '' }), null);
   assert.equal(validatePut('site', 'main', { qa3b: 'x', heroPhoto: '' }), null);
+  assert.equal(validatePut('site', 'main', { h0w: '1995年', h0t: '札幌で生まれる', h5w: '', h5t: 'x', j0w: '2000年', j5t: 'y' }), null);
+  assert.equal(validatePut('site', 'main', { h6w: 'x' }), 'bad field');
+  assert.equal(validatePut('site', 'main', { j0t: 'a'.repeat(2001) }), 'too long');
 });
 
 import { etagOf, etagMatches } from './lib/etag.js';
