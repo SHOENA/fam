@@ -15,7 +15,7 @@
     let d = '', rings = '';
     for (const u of T.units) {
       const ps = u.p.map((k) => by[k]), ks = u.k.map((k) => by[k]);
-      const cy = Y(ps[0]), br = cy + 100;
+      const cy = Y(ps[0]), br = cy + (u.bar ?? 100);   // 横線の高さ。重なる家どうしは、unit に bar を指定してずらす
       let sx, sy;
       if (u.couple) {
         const x1 = X(ps[0]), x2 = X(ps[1]);
