@@ -118,10 +118,10 @@
     <div>
       <span class="lab">DATE</span>
       {#if app.edit}
-        <Input scope="site" id="main" field="date" label="日付" placeholder="20〇〇.〇〇" />
+        <Input scope="site" id="main" field="date" label="日付" placeholder="2026.12.12" />
         <p class="v">12:00〜</p>
       {:else}
-        <p class="v">{val('site', 'main', 'date') || '20〇〇.〇〇'}　12:00〜</p>
+        <p class="v">{val('site', 'main', 'date') || '2026.12.12'}　12:00〜</p>
       {/if}
     </div>
     <div>
