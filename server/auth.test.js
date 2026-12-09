@@ -74,7 +74,10 @@ test('保存内容の検証', () => {
   assert.equal(validatePut('people', 'gGPa', { photo: 'data:text/html;base64,AAAA' }), 'bad photo');
   assert.equal(validatePut('people', 'gGPa', { photo: 'javascript:alert(1)' }), 'bad photo');
   assert.equal(validatePut('people', 'gGPa', { photo: '' }), null);
-  assert.equal(validatePut('site', 'main', { qa3b: 'x', heroPhoto: '' }), null);
+  assert.equal(validatePut('site', 'main', { message: 'x', heroPhoto: '' }), null);
+  assert.equal(validatePut('site', 'main', { qa0g: 'x' }), 'bad field');
+  assert.equal(validatePut('story', 't6', { title: '函館', when: '2025.08', note: 'x', photo: '' }), null);
+  assert.equal(validatePut('story', 't7', { title: 'x' }), 'bad id');
   assert.equal(validatePut('site', 'main', { h0w: '1995年', h0t: '札幌で生まれる', h5w: '', h5t: 'x', j0w: '2000年', j5t: 'y' }), null);
   assert.equal(validatePut('site', 'main', { h6w: 'x' }), 'bad field');
   assert.equal(validatePut('site', 'main', { j0t: 'a'.repeat(2001) }), 'too long');

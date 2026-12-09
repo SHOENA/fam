@@ -55,18 +55,18 @@ export const STORY = [
   { id: 's4', when: 'Today', title: '今日', note: '［これからのこと・ご家族へのひとこと］' }
 ];
 
-export const QA = ['好きな食べ物は？', '休日は何してる？', '相手のいいところは？', 'これからやりたいことは？'];
+// 旅の思い出：6つの欄（story の保存場所に、t1〜t6 として入れる。title＝行き先、when＝時期、note＝ひとこと）
+export const TRIPS = [1, 2, 3, 4, 5, 6].map((i) => ({ id: `t${i}`, when: '20〇〇.〇〇', title: '［行き先］', note: '［思い出・エピソード］' }));
 
 // 保存できる場所と項目（サーバーの検証にも使う）
 export const SCOPES = ['site', 'people', 'story'];
 export const IDS = {
   people: Object.keys(NODE_BY),
-  story: STORY.map((s) => s.id),
+  story: [...STORY, ...TRIPS].map((s) => s.id),
   site: ['main']
 };
 export const FIELDS = {
   site: ['groom', 'bride', 'date', 'place', 'message', 'heroPhoto', 'heroZoom', 'heroX', 'heroY',
-    ...QA.flatMap((_, i) => [`qa${i}g`, `qa${i}b`]),
     // 自己紹介の年表：新郎 hl、新婦 jl（行の一覧を JSON 文字列で持つ。追加・並べ替え・ひとこと対応）
     'hl', 'jl',
     // 旧形式（6行固定）：新郎 h0w/h0t〜h5w/h5t、新婦 j0w/j0t〜j5w/j5t。hl・jl が無いときだけ読む
