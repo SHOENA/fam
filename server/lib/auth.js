@@ -1,6 +1,7 @@
 // 合言葉ログインと署名つきセッション（Cloudflare Workers の Web Crypto で完結）
 const enc = new TextEncoder();
-export const SESSION_HOURS = 3;
+export const SESSION_MINUTES = 15;                 // ログインの有効期間（延長しない）
+export const SESSION_SEC = SESSION_MINUTES * 60;
 export const WINDOW_SEC = 15 * 60;   // 失敗を数える期間
 export const MAX_FAILS_PER_IP = 5;   // 同じ接続元で許す失敗回数
 export const MAX_FAILS_ALL = 60;     // 全体で許す失敗回数（分散した総当たり対策）
@@ -37,7 +38,7 @@ export const roleForPassword = async (env, input) => {
 };
 
 export const makeToken = async (env, role, nowSec) => {
-  const exp = nowSec + SESSION_HOURS * 3600;
+  const exp = nowSec + SESSION_SEC;
   const body = `${role}.${exp}`;
   return `${body}.${b64u(await hmac(env.SESSION_SECRET, 'sess:' + body))}`;
 };
@@ -47,7 +48,8 @@ export const verifyToken = async (env, token, nowSec) => {
   if (parts.length !== 3) return null;
   const [role, exp, sig] = parts;
   if (role !== 'edit' && role !== 'view') return null;
-  if (!/^\d{1,12}$/.test(exp) || Number(exp) < nowSec) return null;
+  // 期限切れ、または今の有効期間より長い期限（以前の長い期間で発行された Cookie）は無効
+  if (!/^\d{1,12}$/.test(exp) || Number(exp) < nowSec || Number(exp) - nowSec > SESSION_SEC) return null;
   const want = enc.encode(b64u(await hmac(env.SESSION_SECRET, `sess:${role}.${exp}`)));
   const got = enc.encode(sig);
   return safeEqual(want, got) ? role : null;

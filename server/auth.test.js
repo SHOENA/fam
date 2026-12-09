@@ -23,8 +23,11 @@ test('設定が足りないときは使えない', () => {
 test('セッションの署名・期限・改ざん', async () => {
   const t = await makeToken(env, 'view', now);
   assert.equal(await verifyToken(env, t, now + 10), 'view');
-  assert.equal(await verifyToken(env, t, now + 2 * 3600), 'view');                // 期限内
-  assert.equal(await verifyToken(env, t, now + 4 * 3600), null);                // 期限切れ
+  assert.equal(await verifyToken(env, t, now + 10 * 60), 'view');                // 期限内（15分）
+  assert.equal(await verifyToken(env, t, now + 20 * 60), null);                // 期限切れ
+  // 以前の長い期間（例：30日）で発行された Cookie は、署名が正しくても無効
+  const old = await makeToken(env, 'edit', now + 30 * 86400 - 900);
+  assert.equal(await verifyToken(env, old, now), null);
   const [r, e, s] = t.split('.');
   assert.equal(await verifyToken(env, `edit.${e}.${s}`, now + 10), null);       // 役割の書き換え
   assert.equal(await verifyToken(env, `${r}.${Number(e) + 999999}.${s}`, now + 10), null); // 期限の書き換え

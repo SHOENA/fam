@@ -1,4 +1,4 @@
-import { configured, roleForPassword, makeToken, sessionCookie, json, sameOrigin, tooManyFails, recordFail, SESSION_HOURS } from '../../server/lib/auth.js';
+import { configured, roleForPassword, makeToken, sessionCookie, json, sameOrigin, tooManyFails, recordFail, SESSION_SEC } from '../../server/lib/auth.js';
 
 export async function onRequestPost({ request, env }) {
   if (!configured(env)) return json({ error: 'not_configured' }, 500);
@@ -19,5 +19,5 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'invalid' }, 401);
   }
   const token = await makeToken(env, role, now);
-  return json({ role }, 200, { 'set-cookie': sessionCookie(request, token, SESSION_HOURS * 3600) });
+  return json({ role }, 200, { 'set-cookie': sessionCookie(request, token, SESSION_SEC) });
 }
