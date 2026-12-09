@@ -1,9 +1,18 @@
 <script>
+  import Input from './Input.svelte';
   import { app, val, set } from '../lib/store.svelte.js';
   import { okPhoto } from '../lib/photo.js';
   import PhotoButton from './PhotoButton.svelte';
 
   let { tabs } = $props();
+  // 当日の場所（お店の公開情報）。日付だけは画面から入力する（site/main の date）
+  const PLACE = {
+    name: 'SIO syuji hijikuro',
+    url: 'https://www.restaurant-sio.com/',
+    address: '札幌市中央区南2条西23丁目1-1 テイストビル1F',
+    access: '地下鉄東西線 円山公園駅 5番出口から徒歩約5分',
+    tel: '011-676-9220'
+  };
   const hero = $derived(val('site', 'main', 'heroPhoto'));
   const has = $derived(okPhoto(hero));
 
@@ -105,5 +114,21 @@
       {/if}
     </div>
   {/if}
+  <div class="info">
+    <div>
+      <span class="lab">DATE</span>
+      {#if app.edit}
+        <Input scope="site" id="main" field="date" label="日付" placeholder="20〇〇.〇〇" />
+        <p class="v">12:00〜</p>
+      {:else}
+        <p class="v">{val('site', 'main', 'date') || '20〇〇.〇〇'}　12:00〜</p>
+      {/if}
+    </div>
+    <div>
+      <span class="lab">PLACE</span>
+      <p class="v"><a href={PLACE.url} target="_blank" rel="noopener noreferrer">{PLACE.name}</a></p>
+      <p class="s">{PLACE.address}<br />{PLACE.access}<br /><a href={`tel:${PLACE.tel.replaceAll('-', '')}`}>{PLACE.tel}</a></p>
+    </div>
+  </div>
   {@render tabs(true)}
 </section>
