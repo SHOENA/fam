@@ -47,11 +47,11 @@ export async function logout() {
   app.site = {}; app.people = {}; app.story = {}; app.sel = null; app.message = '';
 }
 
-export async function load() {
+export async function load(quiet = false) {
   const r = await call('/api/all', etag ? { headers: { 'if-none-match': etag } } : {});
   if (r.status === 304) return;
   if (r.status === 401) { backToLogin(); return; }
-  if (!r.ok) { say('最新の内容を取得できませんでした。'); return; }
+  if (!r.ok) { if (!quiet) say('最新の内容を取得できませんでした。'); return; }
   etag = r.headers.get('etag') || '';
   const j = await r.json();
   const people = {}, story = {};
@@ -66,7 +66,7 @@ export async function load() {
 }
 
 const busy = () => inflight > 0 || Object.keys(pending).length > 0 || Date.now() - lastWrite < HOLD_MS;
-const poll = () => { if (app.role && !document.hidden && !busy()) load().catch(() => {}); };
+const poll = () => { if (app.role && !document.hidden && !busy()) load(true).catch(() => {}); };
 function startPolling() { stopPolling(); pollTimer = setInterval(poll, POLL_MS); }
 function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });

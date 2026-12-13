@@ -17,9 +17,13 @@ export async function onRequestPut({ request, env, params }) {
   if (bad) return json({ error: bad }, 400);
 
   // 既存の内容に重ねて保存（1回の命令で完結）
-  await env.DB.prepare(
-    `INSERT INTO docs (path, data) VALUES (?, ?)
-     ON CONFLICT(path) DO UPDATE SET data = json_patch(docs.data, excluded.data)`
-  ).bind(`${scope}/${id}`, JSON.stringify(body.data)).run();
+  // あわせて「版」の番号を1つ進める（/api/all が、変更の有無を軽く判定するために使う）
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO docs (path, data) VALUES (?, ?)
+       ON CONFLICT(path) DO UPDATE SET data = json_patch(docs.data, excluded.data)`
+    ).bind(`${scope}/${id}`, JSON.stringify(body.data)),
+    env.DB.prepare(`INSERT INTO meta (k, v) VALUES ('rev', 1) ON CONFLICT(k) DO UPDATE SET v = v + 1`)
+  ]);
   return json({ ok: true });
 }
